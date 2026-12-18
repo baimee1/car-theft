@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class CameraFollow : MonoBehaviour
+public class cameraFollow : MonoBehaviour
 {
 
     //variables
@@ -15,7 +15,10 @@ public class CameraFollow : MonoBehaviour
 
     private Vector3 currentOffset;
 
-
+    public void changeFollow(Transform target)
+    {
+        player = target;
+    }
 
 
     void Start()
