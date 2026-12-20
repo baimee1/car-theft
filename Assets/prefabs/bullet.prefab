@@ -16,7 +16,7 @@ GameObject:
   - component: {fileID: 5805904004491112454}
   m_Layer: 0
   m_Name: bullet
-  m_TagString: Untagged
+  m_TagString: bullet
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -153,3 +153,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 11bcba49b8cbbd649b3213e9d90ec4e7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  speed: 35

@@ -1,0 +1,77 @@
+
+using UnityEngine;
+using TMPro;
+using UnityEngine.UI;
+
+public class phonebox : MonoBehaviour
+{
+    private bool playerClose = false;
+    private bool wordsActive = false;
+
+    public TMP_Text textStuff;
+    public RawImage textBox;
+
+    private string[] words = {"pick up the package","then come back"};
+
+    private int index = 0;
+
+    private void OnTriggerEnter(Collider other)
+    {
+        if (other.CompareTag("Player"))
+        {
+            playerClose = true;
+        }
+    }
+
+    private void OnTriggerExit(Collider other)
+    {
+        if (other.CompareTag("Player"))
+        {
+            playerClose = false;
+        }
+    }
+
+    void Start()
+    {
+        textBox.gameObject.SetActive(false);
+        textStuff.gameObject.SetActive(false);
+    }
+
+    void Update()
+    {
+        if (playerClose == true && wordsActive == false && global.inMission == false)
+        {
+            wordsActive = true;
+            global.inMission = true;
+            global.readingText = true;
+
+            index = 0;
+            global.mission += 1;
+
+            textBox.gameObject.SetActive(true);
+            textStuff.gameObject.SetActive(true);
+
+            textStuff.text = words[index];
+        }
+
+
+        if (wordsActive == true && Input.GetKeyDown(KeyCode.Space))
+        {
+            index += 1;
+
+            if (index >= words.Length)
+            {
+
+                wordsActive = false;
+                global.readingText = false;
+
+                textBox.gameObject.SetActive(false);
+                textStuff.gameObject.SetActive(false);
+            }
+            else
+            {
+                textStuff.text = words[index];
+            }
+        }
+    }
+}

@@ -28,23 +28,18 @@ public class cameraFollow : MonoBehaviour
 
     void LateUpdate()
     {
-        if (player == null)
-        {
-            return;
-        }
 
         // Check if player is moving
         CharacterController controller = player.GetComponent<CharacterController>();
 
         bool isMoving = false;
 
-        if (controller != null)
-        {
-            if (controller.velocity.magnitude > 0.1f)
-            {
-                isMoving = true;
-            }
-        }
+        //check if player is moving
+        if (controller.velocity.magnitude > 0.1f)
+         {
+             isMoving = true;
+         }
+        
 
 
         float targetHeight;

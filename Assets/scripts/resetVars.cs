@@ -15,7 +15,7 @@ public class resetVars : MonoBehaviour
 
     global.mission = 0;
 
-        //mission 1
+    //mission 1
 
     global.spawnedStuffOne = false;
     global.pickedUpPackage = false;

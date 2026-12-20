@@ -47,9 +47,9 @@ public class PlayerMovement : MonoBehaviour
     }
     void Shoot()
     {
-        GameObject bullet = Instantiate(bulletObj,firePoint.position,firePoint.rotation);
+        GameObject bullet = Instantiate(bulletObj,firePoint.position,firePoint.rotation); //create bullet and store in gameobject variable
 
-        bullet.GetComponent<bullet>().SetOwner(transform);
+        bullet.GetComponent<bullet>().SetOwner(transform); //set owner to self
     }
 
 }

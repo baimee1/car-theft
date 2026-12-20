@@ -2,7 +2,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem.XR;
 
-public class CarEnterTrigger : MonoBehaviour
+public class car : MonoBehaviour
 {
     private bool playerClose = false; //variable for if player is close
     private bool inCar = false; // check if player is in car
@@ -19,6 +19,7 @@ public class CarEnterTrigger : MonoBehaviour
     public cameraFollow cameraFollow;
     public float rotationSpeed = 120f; //how fast it rotates
 
+    private bool dontLoadRadio = true;
 
     //radio
     private int radioIndex; // the index to select which station
@@ -73,29 +74,31 @@ public class CarEnterTrigger : MonoBehaviour
         player = GameObject.FindGameObjectWithTag("Player"); //find player
         controller = GetComponent<CharacterController>();
 
-
-        //set radio index to a random station
-        radioIndex = Random.Range(1, 4);
-
-
-        //first station set up (causes five second delay in loading up the game)
-        Asource1.clip = radio1; // set which audio file
-        Asource1.time = Random.Range(0f, Asource1.clip.length); //set the station to be playing a random part of the audio file for variety
-        Asource1.volume = 0f; // mute
-        Asource1.Play();
-
-        //second
-        Asource2.clip = radio2;
-        Asource2.time = Random.Range(0f, Asource2.clip.length);
-        Asource2.volume = 0f;
-        Asource2.Play();
+        if (dontLoadRadio == false)
+        {
+            //set radio index to a random station
+            radioIndex = Random.Range(1, 4);
 
 
-        //third
-        Asource3.clip = radio3;
-        Asource3.time = Random.Range(0f, Asource3.clip.length);
-        Asource3.volume = 0f;
-        Asource3.Play();
+            //first station set up (causes five second delay in loading up the game)
+            Asource1.clip = radio1; // set which audio file
+            Asource1.time = Random.Range(0f, Asource1.clip.length); //set the station to be playing a random part of the audio file for variety
+            Asource1.volume = 0f; // mute
+            Asource1.Play();
+
+            //second
+            Asource2.clip = radio2;
+            Asource2.time = Random.Range(0f, Asource2.clip.length);
+            Asource2.volume = 0f;
+            Asource2.Play();
+
+
+            //third
+            Asource3.clip = radio3;
+            Asource3.time = Random.Range(0f, Asource3.clip.length);
+            Asource3.volume = 0f;
+            Asource3.Play();
+        }
 
 
     }
@@ -196,7 +199,7 @@ public class CarEnterTrigger : MonoBehaviour
             if (scroll > 0f) // if its going forward add 1 to index
             {
                 radioIndex += 1;
-                if (radioIndex > 3) // if it goes over then reser
+                if (radioIndex > 3) // if it goes over then reset
                 {
                     radioIndex = 0;
                 }

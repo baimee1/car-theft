@@ -14,8 +14,8 @@ public class point : MonoBehaviour
     {
         Vector3 direction = global.objective - global.playerLoc;
 
-        float angle = Mathf.Atan2(direction.x, direction.z) * Mathf.Rad2Deg;
+        float angle = Mathf.Atan2(direction.x, direction.z) * Mathf.Rad2Deg; // get the angle to point at and convert it to degrees
 
-        arrow.rotation = Quaternion.Euler(0, 0, -angle);
+        arrow.rotation = Quaternion.Euler(0, 0, -angle); // make the arrow point in that direction and flip the angle by making it negative so it points the right way
     }
 }
