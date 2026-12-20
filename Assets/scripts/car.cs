@@ -20,6 +20,28 @@ public class CarEnterTrigger : MonoBehaviour
     public float rotationSpeed = 120f; //how fast it rotates
 
 
+    //radio
+    private int radioIndex; // the index to select which station
+    
+
+    //station 1 indie rock/melencholic
+    public AudioClip radio1;
+    public AudioSource Asource1;
+
+
+    //station 2 rock mostly 90s and before
+    public AudioClip radio2;
+    public AudioSource Asource2;
+
+
+    //station 3 pop
+    public AudioClip radio3;
+    public AudioSource Asource3;
+
+
+
+
+
 
     //check if player is close
     private void OnTriggerEnter(Collider other)
@@ -28,10 +50,7 @@ public class CarEnterTrigger : MonoBehaviour
         {
             playerClose = true;
         }
-        if (inCar)
-        {
-            speed = 0f;
-        }
+
     }
 
 
@@ -50,8 +69,79 @@ public class CarEnterTrigger : MonoBehaviour
 
     void Start()
     {
+
         player = GameObject.FindGameObjectWithTag("Player"); //find player
         controller = GetComponent<CharacterController>();
+
+
+        //set radio index to a random station
+        radioIndex = Random.Range(1, 4);
+
+
+        //first station set up (causes five second delay in loading up the game)
+        Asource1.clip = radio1; // set which audio file
+        Asource1.time = Random.Range(0f, Asource1.clip.length); //set the station to be playing a random part of the audio file for variety
+        Asource1.volume = 0f; // mute
+        Asource1.Play();
+
+        //second
+        Asource2.clip = radio2;
+        Asource2.time = Random.Range(0f, Asource2.clip.length);
+        Asource2.volume = 0f;
+        Asource2.Play();
+
+
+        //third
+        Asource3.clip = radio3;
+        Asource3.time = Random.Range(0f, Asource3.clip.length);
+        Asource3.volume = 0f;
+        Asource3.Play();
+
+
+    }
+
+    //function to play the radio
+    public void playradio(int index)
+    {
+
+        // if index is 0 radio is turned off other wise play only the station assigned to the index
+        if (index == 0)
+        {
+            Asource1.volume = 0f;
+            Asource2.volume = 0f;
+            Asource3.volume = 0f;
+
+        }
+        if (index == 1)
+        {
+            Asource1.volume = 0.5f;
+            Asource2.volume = 0f;
+            Asource3.volume = 0f;
+
+        }
+        if (index == 2)
+        {
+            Asource1.volume = 0f;
+            Asource2.volume = 0.5f;
+            Asource3.volume = 0f;
+
+        }
+        if (index == 3)
+        {
+            Asource1.volume = 0f;
+            Asource2.volume = 0f;
+            Asource3.volume = 0.5f;
+
+        }
+
+    }
+
+    //mute all when exiting a car
+    public void endradio()
+    {
+        Asource1.volume = 0f;
+        Asource2.volume = 0f;
+        Asource3.volume = 0f;
     }
 
     //make sure car cant move when it hits wall
@@ -66,10 +156,12 @@ public class CarEnterTrigger : MonoBehaviour
     void Update()
     {
 
+
         // player enters the car
         if (playerClose && Input.GetKeyDown(KeyCode.E) && inCar == false)
         {
             inCar = true;
+            playradio(radioIndex); //play radio radioIndex means that the station youre listening to when you exit a car will be the same as when you reenter
 
             player.SetActive(false);
 
@@ -81,7 +173,7 @@ public class CarEnterTrigger : MonoBehaviour
         else if (inCar == true && Input.GetKeyDown(KeyCode.E))
         {
             inCar = false;
-
+            endradio();
             //put the plater on the right of the car
             player.transform.position = transform.position + transform.right * 2f + Vector3.up * 0.2f;
 
@@ -99,6 +191,27 @@ public class CarEnterTrigger : MonoBehaviour
             //set player location for arrow
             global.playerLoc = transform.position;
 
+            float scroll = Input.GetAxis("Mouse ScrollWheel"); //get scroll wheel movement
+
+            if (scroll > 0f) // if its going forward add 1 to index
+            {
+                radioIndex += 1;
+                if (radioIndex > 3) // if it goes over then reser
+                {
+                    radioIndex = 0;
+                }
+                playradio(radioIndex);
+            }
+             
+            if (scroll < 0f) // going backwards so subtract one
+            {
+                radioIndex -= 1;
+                if (radioIndex < 0)
+                {
+                    radioIndex = 3;
+                }
+                playradio(radioIndex);
+            }
 
             // move forward and back
             float moveInput = Input.GetAxisRaw("Vertical");

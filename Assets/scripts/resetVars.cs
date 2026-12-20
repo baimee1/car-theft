@@ -4,8 +4,8 @@ public class resetVars : MonoBehaviour
 {
  
     //make sure global vars are reset
-    void Start()
-    {
+    void Start() { 
+
     global.playerSpd = 0;
     global.inMission = false;
     global.objective = new Vector3(356.007f, 0.54f, 128.2596f);

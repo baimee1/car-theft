@@ -3,6 +3,8 @@ using UnityEngine;
 public static class global
 {
     public static float playerSpd = 0;
+
+    
     public static bool inMission = false;
     public static Vector3 objective = new Vector3(356.007f,0.54f,128.2596f);
     public static Vector3 playerLoc = new Vector3(0f,0f,0f);
