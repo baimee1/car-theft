@@ -7,6 +7,8 @@ public class PlayerMovement : MonoBehaviour
     public float moveSpeed = 5f; //how fast player moves
     public float rotationSpeed = 180f; // how fast the turn
 
+    public GameObject bulletObj;
+    public Transform firePoint;
     private CharacterController controller;
 
     void Start()
@@ -16,19 +18,38 @@ public class PlayerMovement : MonoBehaviour
 
     void Update()
     {
-        // move forward and back
-        float moveInput = Input.GetAxisRaw("Vertical");
+        global.playerLoc = transform.position;
 
-        // turn left and right
-        float rotateInput = Input.GetAxisRaw("Horizontal");
+        if (global.readingText == false)
+        {
+            // move forward and back
+            float moveInput = Input.GetAxisRaw("Vertical");
 
-        // rotate
-        transform.Rotate(Vector3.up,rotateInput * rotationSpeed * Time.deltaTime);
+            // turn left and right
+            float rotateInput = Input.GetAxisRaw("Horizontal");
 
-        // moves the way the player is facing
-        Vector3 movement = transform.forward * moveInput;
+            // rotate
+            transform.Rotate(Vector3.up, rotateInput * rotationSpeed * Time.deltaTime);
 
+            global.playerSpd = moveSpeed;
 
-        controller.SimpleMove(movement * moveSpeed);
+            // moves the way the player is facing
+            Vector3 movement = transform.forward * moveInput;
+
+            if (Input.GetMouseButtonDown(0))
+            {
+                Shoot();
+            }
+            //simpleMove used as it ignores velocity in the y axis
+            controller.SimpleMove(movement * moveSpeed);
+
+        }
     }
+    void Shoot()
+    {
+        GameObject bullet = Instantiate(bulletObj,firePoint.position,firePoint.rotation);
+
+        bullet.GetComponent<bullet>().SetOwner(transform);
+    }
+
 }

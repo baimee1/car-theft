@@ -8,7 +8,7 @@ public class cameraFollow : MonoBehaviour
     public Transform player; // what to follow
 
     private Vector3 offset = new Vector3(0f, 10f, 0f); // how high up to be
-    public float followSpd = 5f; // how fast the camera should follow the player
+    private float followSpd = 150f; // how fast the camera should follow the player
 
     public float increaseHeight = 2f; // how much to increase height by [need to make dependent on speed]
     public float heightSpd = 3f; //how fast to increase height
@@ -51,7 +51,7 @@ public class cameraFollow : MonoBehaviour
         // Calculate target height
         if (isMoving)
         {
-            targetHeight = increaseHeight;
+            targetHeight = (float)(0.75 * global.playerSpd);
         }
         else
         {
