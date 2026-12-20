@@ -40,7 +40,6 @@ public class enemyScript : MonoBehaviour
     void Update()
     {
 
-        Debug.Log(hp);
         transform.LookAt(target.transform); //unity discussion board is better than reddit for finding stuff 
         timer -= 0.5f * Time.deltaTime;
 
@@ -49,6 +48,10 @@ public class enemyScript : MonoBehaviour
             Shoot();
             timer = 1f;
 
+        }
+        if (global.inMission == false)
+        {
+            Destroy(gameObject);
         }
 
     }

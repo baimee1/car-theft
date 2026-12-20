@@ -39,7 +39,7 @@ public class phonebox : MonoBehaviour
 
     void Update()
     {
-        if (playerClose && wordsActive == false && global.inMission == false)
+        if (playerClose == true && wordsActive == false && global.inMission == false)
         {
             wordsActive = true;
             global.inMission = true;

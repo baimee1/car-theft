@@ -25,10 +25,16 @@ public class bullet : MonoBehaviour
 
     {
         enemyScript health = collision.gameObject.GetComponent<enemyScript>();
+        PlayerMovement plHealth = collision.gameObject.GetComponent<PlayerMovement>();
 
         if (collision.transform != owner && health != null)
         {
             health.takeDamage(1);
+            Destroy(gameObject);
+        }
+        else if (collision.transform != owner && plHealth != null)
+        {
+            plHealth.takeDamage(1);
             Destroy(gameObject);
         }
         else if (collision.transform != owner)

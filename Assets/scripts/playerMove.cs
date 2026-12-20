@@ -1,11 +1,15 @@
-
 using UnityEngine;
+using TMPro;
+using UnityEngine.UI;
 
 public class PlayerMovement : MonoBehaviour
 {
+    public TMP_Text textStuff;
     //vars
     public float moveSpeed = 5f; //how fast player moves
     public float rotationSpeed = 180f; // how fast the turn
+
+    private int hp = 10;
 
     public GameObject bulletObj;
     public Transform firePoint;
@@ -19,6 +23,8 @@ public class PlayerMovement : MonoBehaviour
     void Update()
     {
         global.playerLoc = transform.position;
+        textStuff.text = "hp: " + hp; 
+        Debug.Log(hp);
 
         if (global.readingText == false)
         {
@@ -44,6 +50,15 @@ public class PlayerMovement : MonoBehaviour
             controller.SimpleMove(movement * moveSpeed);
 
         }
+    }
+    public void takeDamage(int damage)
+    {
+        hp -= damage;
+        if (hp <= 0)
+        {
+            Destroy(gameObject);
+        }
+
     }
     void Shoot()
     {
