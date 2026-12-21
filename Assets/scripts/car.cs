@@ -1,4 +1,5 @@
 
+using NUnit.Framework.Constraints;
 using UnityEngine;
 using UnityEngine.InputSystem.XR;
 using UnityEngine.UI;
@@ -88,6 +89,8 @@ public class car : MonoBehaviour
         controller = GetComponent<CharacterController>();
 
         radioIcon.texture = rockRadio;
+
+
             //set radio index to a random station
             radioIndex = Random.Range(1, 4);
 
@@ -110,6 +113,8 @@ public class car : MonoBehaviour
             Asource3.time = Random.Range(0f, Asource3.clip.length);
             Asource3.volume = 0f;
             Asource3.Play();
+
+        
         
 
 
@@ -171,7 +176,7 @@ public class car : MonoBehaviour
     void Update()
     {
 
-
+        Debug.Log(inCar);
         // player enters the car
         if (playerClose && Input.GetKeyDown(KeyCode.E) && inCar == false)
         {
@@ -354,6 +359,10 @@ public class car : MonoBehaviour
             //simple movement because it only uses to axis when moving
             controller.SimpleMove(movement);
             Debug.Log(speed);
+        }
+        else if (inCar == false)
+        {
+            speed = 0f;
         }
     }
 

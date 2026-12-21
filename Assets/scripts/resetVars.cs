@@ -21,7 +21,11 @@ public class resetVars : MonoBehaviour
     global.pickedUpPackage = false;
 
     global.deliveredPackage = false;
-}
+
+    //mission 2
+
+    global.DudesKilled = 0;
+    }
 
 
 }

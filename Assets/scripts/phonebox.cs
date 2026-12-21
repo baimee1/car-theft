@@ -13,6 +13,8 @@ public class phonebox : MonoBehaviour
 
     private string[] words = {"pick up the package","then come back"};
 
+    private string[] wordsTwo = { "three dudeds", "eliminate them", "pls" };
+
     private int index = 0;
 
     private void OnTriggerEnter(Collider other)
@@ -51,26 +53,56 @@ public class phonebox : MonoBehaviour
             textBox.gameObject.SetActive(true);
             textStuff.gameObject.SetActive(true);
 
-            textStuff.text = words[index];
-        }
-
-
-        if (wordsActive == true && Input.GetKeyDown(KeyCode.Space))
-        {
-            index += 1;
-
-            if (index >= words.Length)
-            {
-
-                wordsActive = false;
-                global.readingText = false;
-
-                textBox.gameObject.SetActive(false);
-                textStuff.gameObject.SetActive(false);
-            }
-            else
+            if (global.mission == 1)
             {
                 textStuff.text = words[index];
+            }
+            if (global.mission == 2)
+            {
+                textStuff.text = wordsTwo[index];
+            }
+        }
+
+        if (global.mission == 1)
+        {
+            if (wordsActive == true && Input.GetKeyDown(KeyCode.Space))
+            {
+                index += 1;
+
+                if (index >= words.Length)
+                {
+
+                    wordsActive = false;
+                    global.readingText = false;
+
+                    textBox.gameObject.SetActive(false);
+                    textStuff.gameObject.SetActive(false);
+                }
+                else
+                {
+                    textStuff.text = words[index];
+                }
+            }
+        }
+        if (global.mission == 2)
+        {
+            if (wordsActive == true && Input.GetKeyDown(KeyCode.Space))
+            {
+                index += 1;
+
+                if (index >= wordsTwo.Length)
+                {
+
+                    wordsActive = false;
+                    global.readingText = false;
+
+                    textBox.gameObject.SetActive(false);
+                    textStuff.gameObject.SetActive(false);
+                }
+                else
+                {
+                    textStuff.text = wordsTwo[index];
+                }
             }
         }
     }

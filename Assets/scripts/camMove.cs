@@ -28,10 +28,7 @@ public class cameraFollow : MonoBehaviour
 
     void LateUpdate()
     {
-
-        // Check if player is moving
         CharacterController controller = player.GetComponent<CharacterController>();
-
         bool isMoving = false;
 
         //check if player is moving
@@ -46,7 +43,7 @@ public class cameraFollow : MonoBehaviour
         // Calculate target height
         if (isMoving)
         {
-            targetHeight = (float)(0.75 * global.playerSpd);
+            targetHeight = (float)(0.75 * global.playerSpd); //Camera uses three quarter of player speed
         }
         else
         {

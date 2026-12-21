@@ -6,14 +6,13 @@ public class bullet : MonoBehaviour
 
     private Rigidbody rigBod; // reference to physics
     private Transform owner; // who shot the bullet
-    private GameObject enemyobj;
 
     void Start()
     {
         rigBod = GetComponent<Rigidbody>(); 
 
         rigBod.linearVelocity = transform.forward * speed; // make the object move
-        enemyobj = GameObject.FindGameObjectWithTag("enemy"); //find enemy
+
     }
 
     public void SetOwner(Transform shooter)
@@ -25,6 +24,7 @@ public class bullet : MonoBehaviour
 
     {
         enemyScript health = collision.gameObject.GetComponent<enemyScript>();
+        dudeScript Dhealth = collision.gameObject.GetComponent<dudeScript>();
         PlayerMovement plHealth = collision.gameObject.GetComponent<PlayerMovement>();
 
         if (collision.transform != owner && health != null)
@@ -35,6 +35,11 @@ public class bullet : MonoBehaviour
         else if (collision.transform != owner && plHealth != null)
         {
             plHealth.takeDamage(1);
+            Destroy(gameObject);
+        }
+        else if (collision.transform != owner && Dhealth != null)
+        {
+            Dhealth.takeDamage(1);
             Destroy(gameObject);
         }
         else if (collision.transform != owner)

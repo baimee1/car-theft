@@ -19,4 +19,8 @@ public static class global
     public static bool pickedUpPackage = false;
 
     public static bool deliveredPackage = false;
+
+    //mission 2
+
+    public static int DudesKilled = 0;
 }
