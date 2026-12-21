@@ -1,9 +1,12 @@
 
 using UnityEngine;
 using UnityEngine.InputSystem.XR;
-
+using UnityEngine.UI;
 public class car : MonoBehaviour
 {
+
+
+
     private bool playerClose = false; //variable for if player is close
     private bool inCar = false; // check if player is in car
 
@@ -19,11 +22,20 @@ public class car : MonoBehaviour
     public cameraFollow cameraFollow;
     public float rotationSpeed = 120f; //how fast it rotates
 
-    private bool dontLoadRadio = true;
+    private bool dontLoadRadio = false;
+
+    private float timer = 3f;
+    private bool timerCheck = false;
 
     //radio
     private int radioIndex; // the index to select which station
-    
+    public RawImage radioIcon;
+
+    public Texture popRadio;
+
+    public Texture rockRadio;
+
+    public Texture Ifm;
 
     //station 1 indie rock/melencholic
     public AudioClip radio1;
@@ -70,12 +82,12 @@ public class car : MonoBehaviour
 
     void Start()
     {
-
+        
+        radioIcon.gameObject.SetActive(false);
         player = GameObject.FindGameObjectWithTag("Player"); //find player
         controller = GetComponent<CharacterController>();
 
-        if (dontLoadRadio == false)
-        {
+        radioIcon.texture = rockRadio;
             //set radio index to a random station
             radioIndex = Random.Range(1, 4);
 
@@ -98,7 +110,7 @@ public class car : MonoBehaviour
             Asource3.time = Random.Range(0f, Asource3.clip.length);
             Asource3.volume = 0f;
             Asource3.Play();
-        }
+        
 
 
     }
@@ -204,8 +216,34 @@ public class car : MonoBehaviour
                     radioIndex = 0;
                 }
                 playradio(radioIndex);
+                if (radioIndex == 0)
+                {
+                    radioIcon.gameObject.SetActive(false);
+                }
+                if (radioIndex == 1)
+                {
+                    radioIcon.gameObject.SetActive(true);
+                    radioIcon.texture = Ifm;
+                }
+                if (radioIndex == 2)
+                {
+                    radioIcon.gameObject.SetActive(true);
+                    radioIcon.texture = rockRadio;
+                }
+                if (radioIndex == 3)
+                {
+                    radioIcon.gameObject.SetActive(true);
+                    radioIcon.texture = popRadio;
+                }
+
+
+                
+                timerCheck = true;
+                timer = 3f;
+
             }
-             
+
+
             if (scroll < 0f) // going backwards so subtract one
             {
                 radioIndex -= 1;
@@ -214,6 +252,41 @@ public class car : MonoBehaviour
                     radioIndex = 3;
                 }
                 playradio(radioIndex);
+                if (radioIndex == 0)
+                {
+                    radioIcon.gameObject.SetActive(false);
+                }
+                if (radioIndex == 1)
+                {
+                    radioIcon.gameObject.SetActive(true);
+                    radioIcon.texture = Ifm;
+                }
+                if (radioIndex == 2)
+                {
+                    radioIcon.gameObject.SetActive(true);
+                    radioIcon.texture = rockRadio;
+                }
+                if (radioIndex == 3)
+                {
+                    radioIcon.gameObject.SetActive(true);
+                    radioIcon.texture = popRadio;
+                }
+
+
+
+                timerCheck = true;
+                timer = 3f;
+            }
+
+            if (timerCheck == true)
+            {
+                timer -= 1f * Time.deltaTime;
+
+                if (timer <= 0f)
+                {
+                    radioIcon.gameObject.SetActive(false);
+                    timerCheck = false;
+                }
             }
 
             // move forward and back
