@@ -13,7 +13,7 @@ public class resetVars : MonoBehaviour
 
     global.readingText = false;
 
-    global.mission = 0;
+    global.mission = 2;
 
     //mission 1
 
@@ -25,7 +25,18 @@ public class resetVars : MonoBehaviour
     //mission 2
 
     global.DudesKilled = 0;
-    }
+
+    //mission3
+    global.pickedUpPackageTwo = false;
+
+    global.pickedUpCar = false;
+
+    global.deliveredCar = false;
+
+    global.spawnedOne = false;
+
+    global.spawnedTwo = false;
+}
 
 
 }

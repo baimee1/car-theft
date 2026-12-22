@@ -49,7 +49,7 @@ public class enemyScript : MonoBehaviour
             timer = 1f;
 
         }
-        if (global.inMission == false)
+        if (global.inMission == false || global.DudesKilled == 4)
         {
             Destroy(gameObject);
         }

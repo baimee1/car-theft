@@ -23,4 +23,17 @@ public static class global
     //mission 2
 
     public static int DudesKilled = 0;
+
+
+    //mission 3
+
+    public static bool pickedUpPackageTwo = false;
+
+    public static bool pickedUpCar = false;
+
+    public static bool deliveredCar = false;
+
+    public static bool spawnedOne = false;
+
+    public static bool spawnedTwo = false;
 }

@@ -15,6 +15,8 @@ public class phonebox : MonoBehaviour
 
     private string[] wordsTwo = { "three dudeds", "eliminate them", "pls" };
 
+    private string[] wordsThree = { "package", "car", "bring" };
+
     private int index = 0;
 
     private void OnTriggerEnter(Collider other)
@@ -49,6 +51,10 @@ public class phonebox : MonoBehaviour
 
             index = 0;
             global.mission += 1;
+            if (global.mission >= 4)
+            {
+                global.mission = 1;
+            }
 
             textBox.gameObject.SetActive(true);
             textStuff.gameObject.SetActive(true);
@@ -60,6 +66,10 @@ public class phonebox : MonoBehaviour
             if (global.mission == 2)
             {
                 textStuff.text = wordsTwo[index];
+            }
+            if (global.mission == 3)
+            {
+                textStuff.text = wordsThree[index];
             }
         }
 
@@ -102,6 +112,27 @@ public class phonebox : MonoBehaviour
                 else
                 {
                     textStuff.text = wordsTwo[index];
+                }
+            }
+        }
+        if (global.mission == 3)
+        {
+            if (wordsActive == true && Input.GetKeyDown(KeyCode.Space))
+            {
+                index += 1;
+
+                if (index >= wordsThree.Length)
+                {
+
+                    wordsActive = false;
+                    global.readingText = false;
+
+                    textBox.gameObject.SetActive(false);
+                    textStuff.gameObject.SetActive(false);
+                }
+                else
+                {
+                    textStuff.text = wordsThree[index];
                 }
             }
         }

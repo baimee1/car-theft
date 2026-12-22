@@ -20,17 +20,16 @@ public class car : MonoBehaviour
     private float speed = 0f; //speed the car is moving
     private GameObject player; // reference to the player
     private CharacterController controller; 
-    public cameraFollow cameraFollow;
+    private cameraFollow cameraFollow;
     public float rotationSpeed = 120f; //how fast it rotates
 
-    private bool dontLoadRadio = false;
 
     private float timer = 3f;
     private bool timerCheck = false;
 
     //radio
     private int radioIndex; // the index to select which station
-    public RawImage radioIcon;
+    private RawImage radioIcon;
 
     public Texture popRadio;
 
@@ -77,17 +76,19 @@ public class car : MonoBehaviour
         }
     }
 
-
+    private bool fals = false;
 
 
 
     void Start()
     {
         
-        radioIcon.gameObject.SetActive(false);
+        
         player = GameObject.FindGameObjectWithTag("Player"); //find player
         controller = GetComponent<CharacterController>();
-
+        cameraFollow = GameObject.FindGameObjectWithTag("MainCamera").GetComponent<cameraFollow>();
+        radioIcon = GameObject.FindGameObjectWithTag("Icon").GetComponent<RawImage>(); 
+        radioIcon.gameObject.SetActive(false);
         radioIcon.texture = rockRadio;
 
 
@@ -113,6 +114,8 @@ public class car : MonoBehaviour
             Asource3.time = Random.Range(0f, Asource3.clip.length);
             Asource3.volume = 0f;
             Asource3.Play();
+
+        
 
         
         
@@ -175,7 +178,14 @@ public class car : MonoBehaviour
     }
     void Update()
     {
-
+        if (gameObject.tag != "car")
+        {
+            if (global.pickedUpCar == true)
+            {
+                transform.position = new Vector3(349.53f, 0.25f, 140.64f);
+                transform.rotation = Quaternion.identity; // reset to original position
+            }
+        }
         Debug.Log(inCar);
         // player enters the car
         if (playerClose && Input.GetKeyDown(KeyCode.E) && inCar == false)
@@ -208,8 +218,23 @@ public class car : MonoBehaviour
         // car movement
         if (inCar == true)
         {
-            //set player location for arrow
-            global.playerLoc = transform.position;
+            if (gameObject.tag == "car")
+            {
+                global.pickedUpCar = true;
+                if (global.deliveredCar == true)
+                {
+                    //put the plater on the right of the car
+                    player.transform.position = transform.position + transform.right * 2f + Vector3.up * 0.2f;
+
+                    player.SetActive(true);
+
+                    cameraFollow.changeFollow(player.transform);
+                    Destroy(gameObject);
+                }
+            }
+            
+                //set player location for arrow
+                global.playerLoc = transform.position;
 
             float scroll = Input.GetAxis("Mouse ScrollWheel"); //get scroll wheel movement
 

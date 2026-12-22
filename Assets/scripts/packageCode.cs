@@ -4,10 +4,25 @@ public class packageCode : MonoBehaviour
 {
     private void OnTriggerEnter(Collider other)
     {
-        if (other.tag == "Player")
+        if (global.mission == 1)
         {
-            global.pickedUpPackage = true;
-            Destroy(gameObject);
+
+
+            if (other.tag == "Player")
+            {
+                global.pickedUpPackage = true;
+                Destroy(gameObject);
+            }
+        }
+        if (global.mission == 3)
+        {
+
+
+            if (other.tag == "Player")
+            {
+                global.pickedUpPackageTwo = true;
+                Destroy(gameObject);
+            }
         }
 
     }
