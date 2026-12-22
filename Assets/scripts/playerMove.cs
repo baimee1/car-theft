@@ -16,6 +16,10 @@ public class PlayerMovement : MonoBehaviour
     public Transform firePoint;
     private CharacterController controller;
 
+    public AudioSource Asource1;
+
+    public float fireRate = 0f;
+
     void Start()
     {
         controller = GetComponent<CharacterController>();
@@ -46,7 +50,10 @@ public class PlayerMovement : MonoBehaviour
             if (Input.GetMouseButtonDown(0))
             {
                 Shoot();
+
+  
             }
+
             //simpleMove used as it ignores velocity in the y axis
             controller.SimpleMove(movement * moveSpeed);
 
@@ -73,6 +80,8 @@ public class PlayerMovement : MonoBehaviour
 
     void Shoot()
     {
+        Asource1.PlayOneShot(Asource1.clip); // this lets it play multiple shots without stopping the last one
+
         GameObject bullet = Instantiate(bulletObj,firePoint.position,firePoint.rotation); //create bullet and store in gameobject variable
 
         bullet.GetComponent<bullet>().SetOwner(transform); //set owner to self

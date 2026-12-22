@@ -13,7 +13,7 @@ public class resetVars : MonoBehaviour
 
     global.readingText = false;
 
-    global.mission = 2;
+    global.mission = 0;
 
     //mission 1
 
